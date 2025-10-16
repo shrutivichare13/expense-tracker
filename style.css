@@ -1,0 +1,574 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f5f7fa;
+  color: #333;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  background: #fff;
+  border-right: 1px solid #e0e0e0;
+  padding: 20px;
+}
+
+.sidebar .logo {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar ul li {
+  margin: 15px 0;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 6px;
+  transition: background 0.3s;
+}
+
+.sidebar ul li:hover {
+  background: #f3f4f6;
+}
+
+.sidebar ul li.active {
+  background: #4f46e5;
+  color: white;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: 20px;
+}
+
+/* Dashboard Header: summary cards + budget box */
+.header {
+  display: grid;
+  grid-template-columns: 3fr 1.2fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+/* Cards */
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  border: 1px solid #eef2f7;
+  transition: transform .15s ease, box-shadow .15s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(17, 24, 39, 0.08);
+}
+
+.card h3 {
+  font-size: 14px;
+  color: #6b7280;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.card:nth-child(1) {
+  background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 55%);
+  border-color: #d1fae5;
+}
+.card:nth-child(2) {
+  background: linear-gradient(180deg, #fef2f2 0%, #ffffff 55%);
+  border-color: #fee2e2;
+}
+.card:nth-child(3) {
+  background: linear-gradient(180deg, #eff6ff 0%, #ffffff 55%);
+  border-color: #dbeafe;
+}
+
+/* Budget Section */
+.budget-section {
+  background: #fff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  border: 1px solid #e5e7eb;
+  height: 100%;
+}
+
+.budget-section h3 {
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: #374151;
+}
+
+.budget-input {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.budget-input input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px 0 0 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.budget-input button {
+  padding: 8px 12px;
+  border: none;
+  background: #4f46e5;
+  color: white;
+  cursor: pointer;
+  border-radius: 0 8px 8px 0;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+.budget-input button:hover {
+  background: #4338ca;
+}
+
+.progress-bar {
+  margin-top: 10px;
+  background: #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 24px;
+}
+
+#budget-progress {
+  height: 100%;
+  width: 0%;
+  border-radius: 20px;
+  text-align: center;
+  line-height: 24px;
+  font-size: 12px;
+  color: white;
+  font-weight: bold;
+  transition: width 0.5s ease-in-out, background 0.5s ease-in-out;
+}
+
+/* Analytics Section (Charts before table) */
+.analytics-section {
+  order: 2;
+  margin-top: 30px;
+}
+
+.charts-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.chart-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+.chart-card h3 {
+  margin-bottom: 15px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.chart-card canvas {
+  max-width: 100%;
+  height: 260px !important;
+}
+
+/* Expense Form */
+#expense-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+#expense-form input, #expense-form button {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+#expense-form button {
+  background: #10b981;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+#expense-form button:hover {
+  background: #059669;
+}
+
+/* Income Form (match Add Expense UI) */
+#income-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+#income-form input,
+#income-form button {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+#income-form button {
+  background: #10b981;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+#income-form button:hover {
+  background: #059669;
+}
+
+/* Expense List Section (scrollable, sticky header) */
+.expense-list-section {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+  order: 3;
+}
+
+.expense-list-section table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.expense-list-section thead,
+.expense-list-section tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.expense-list-section thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f9fafb;
+  padding: 12px 14px;
+  border-bottom: 1px solid #e5e7eb;
+  font-weight: 600;
+  color: #374151;
+}
+
+.expense-list-section tbody {
+  display: block;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.expense-list-section tbody td {
+  padding: 12px 14px;
+}
+
+.expense-list-section tbody tr:nth-child(odd) {
+  background: #fcfcfd;
+}
+
+.expense-list-section tbody tr:hover {
+  background: #f3f4f6;
+}
+
+.text-right {
+  text-align: right;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .header {
+    grid-template-columns: 1fr;
+  }
+  .charts-container {
+    grid-template-columns: 1fr;
+  }
+}
+/* Add spacing above Expenses section */
+.expense-list-section {
+  margin-top: 25px; /* small visual gap before the table */
+}
+/* --- Final tiny alignment fixes --- */
+
+/* Equal heights for header cards + budget */
+.summary-cards .card,
+.budget-section {
+  height: 100%;
+}
+
+/* === Final visual alignment: Analytics & Expenses === */
+
+/* Common section title style */
+.analytics-section h2,
+.expense-list-section h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1f2937;
+  letter-spacing: 0.3px;
+  margin-bottom: 16px;
+}
+
+/* Match spacing between both sections */
+.analytics-section {
+  margin-top: 30px;
+}
+
+.expense-list-section {
+  margin-top: 30px;
+}
+
+/* Ensure both sections align with same inner width look */
+.analytics-section,
+.expense-list-section {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+}
+
+/* Make headings and charts/tables align nicely */
+.analytics-section h2,
+.expense-list-section h2 {
+  margin-left: 4px;
+}
+
+/* Charts layout still grid-based */
+.charts-container {
+  margin-top: 10px;
+}
+
+/* Equal height cards and consistent grid behavior */
+.summary-cards .card,
+.budget-section {
+  height: 100%;
+}
+
+/* Stable table scroll alignment */
+.expense-list-section tbody {
+  scrollbar-gutter: stable both-edges;
+  min-width: 100%;
+}
+/* Income list styling (same look as expense but separate) */
+.income-list-section {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 25px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.income-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.income-table th,
+.income-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #eee;
+}
+
+.income-table th {
+  background: #fafafa;
+  text-align: left;
+  color: #555;
+}
+
+.income-table tbody tr:hover {
+  background: #f3f4f6;
+}
+
+.income-table .text-right {
+  text-align: right;
+}
+
+
+/* Modern, minimal delete button */
+.delete-btn {
+  background: transparent;
+  border: none;
+  color: #9ca3af;              /* soft gray icon color */
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-btn:hover {
+  color: #ef4444;              /* bright red on hover */
+  background: #fee2e2;         /* faint red background hover */
+  transform: scale(1.1);
+}
+
+.delete-btn:active {
+  transform: scale(0.95);
+}
+/* prevent text cursor on static UI; inputs remain normal */
+h1, h2, h3, h4, h5, h6, .summary-cards, .budget-section,
+.analytics-section, .expense-list-section, .income-list-section {
+  user-select: none;
+  caret-color: transparent;
+}
+input, textarea { user-select: text; caret-color: auto; }
+/* No text cursor/selection on sidebar items */
+.sidebar, .sidebar * {
+  user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  caret-color: transparent;
+}
+
+/* Keep inputs editable, if any in sidebar */
+.sidebar input, .sidebar textarea {
+  user-select: text;
+  caret-color: auto;
+}
+
+/* Make sure nav looks clickable */
+.nav-item { cursor: pointer; }
+
+/* (Optional) remove tap highlight on mobile */
+.sidebar * { -webkit-tap-highlight-color: transparent; }
+/* Settings section styling */
+.settings-section {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 15px 20px;
+  margin-top: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.settings-section h3 {
+  margin-bottom: 10px;
+  color: #374151;
+  font-size: 16px;
+}
+
+.settings-section button {
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.settings-section button:hover {
+  background: #4338ca;
+}
+
+.settings-section button.danger {
+  background: #ef4444;
+}
+
+.settings-section button.danger:hover {
+  background: #dc2626;
+}
+
+/* Dark mode */
+body.dark {
+  background: #1f2937;
+  color: #f3f4f6;
+}
+body.dark .sidebar,
+body.dark .settings-section,
+body.dark .card,
+body.dark .budget-section,
+body.dark .expense-list-section,
+body.dark .income-list-section,
+body.dark .chart-card {
+  background: #111827;
+  border-color: #374151;
+  color: #f3f4f6;
+}
+/* Period toggle (Monthly / Annual) */
+.period-toggle {
+  display: flex;
+  gap: 8px;
+  margin: 8px 4px 14px;
+}
+
+.period-btn {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: #374151;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+
+.period-btn:hover {
+  border-color: #c7cdd6;
+  transform: translateY(-1px);
+}
+
+.period-btn.active {
+  background: #4f46e5;
+  border-color: #4f46e5;
+  color: #fff;
+}

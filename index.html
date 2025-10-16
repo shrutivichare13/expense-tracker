@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Expense Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="logo">Exp Tracker</div>
+      <ul>
+        <li class="nav-item active" data-section="dashboard">Dashboard</li>
+        <li class="nav-item" data-section="add-expense">Add Expense</li>
+        <li class="nav-item" data-section="add-income">Add Income</li>
+        <li class="nav-item" data-section="settings">Settings</li>
+      </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Dashboard Section -->
+      <section id="dashboard" class="page-section">
+        <header class="header">
+          <div class="summary-cards">
+            <div class="card">
+              <h3>Total Income</h3>
+              <p id="total-income">$0</p>
+            </div>
+            <div class="card">
+              <h3>Total Expense</h3>
+              <p id="total-expense">$0</p>
+            </div>
+            <div class="card">
+              <h3>Savings</h3>
+              <p id="savings">$0</p>
+            </div>
+          </div>
+
+          <!-- Budget Progress -->
+          <div class="budget-section">
+            <h3>Monthly Budget</h3>
+            <div class="budget-input">
+              <input type="number" id="budget" placeholder="Enter budget">
+              <button id="set-budget">✔</button>
+            </div>
+
+            <div class="progress-bar">
+              <div id="budget-progress">0%</div>
+            </div>
+            <p id="budget-status">No budget set</p>
+          </div>
+        </header>
+
+        <!-- Analytics -->
+        <section class="analytics-section">
+          <h2>Spending Analytics</h2>
+          <div class="period-toggle">
+            <button class="period-btn active" data-period="monthly">Monthly</button>
+            <button class="period-btn" data-period="annual">Annual</button>
+          </div>
+
+          <div class="charts-container">
+            <div class="chart-card">
+              <h3>By Category</h3>
+              <canvas id="categoryChart"></canvas>
+              <p id="categoryChartMsg" class="chart-msg">No data available</p>
+            </div>
+            <div class="chart-card">
+              <h3>Monthly Trend</h3>
+              <canvas id="monthlyChart"></canvas>
+              <p id="monthlyChartMsg" class="chart-msg">No data available</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Expense Table (now inside #dashboard so it hides on other pages) -->
+        <section class="expense-list-section">
+          <h2>Expenses</h2>
+          <table class="expense-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th class="text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="expense-table-body"></tbody>
+          </table>
+        </section>
+      </section>
+
+      <!-- Add Expense Section -->
+      <section id="add-expense" class="page-section" style="display:none;">
+        <h2>Add New Expense</h2>
+        <form id="expense-form">
+          <input type="number" id="amount" placeholder="Amount" required>
+          <select id="category" required></select>
+          <input type="text" id="new-category" placeholder="Or enter new category">
+          <input type="date" id="date" required>
+          <input type="text" id="description" placeholder="Description">
+          <button type="submit">Add Expense</button>
+        </form>
+
+        <section class="expense-list-section">
+          <h2>Your Expenses</h2>
+          <table class="expense-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th class="text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="add-expense-table-body"></tbody>
+          </table>
+        </section>
+      </section>
+
+      <!-- Add Income Section -->
+      <section id="add-income" class="page-section" style="display:none;">
+        <h2>Add Income</h2>
+        <form id="income-form">
+          <input type="number" id="income-amount" placeholder="Amount" required>
+          <input type="text" id="income-source" placeholder="Source (e.g., Salary, Freelance)" required>
+          <input type="date" id="income-date" required>
+          <button type="submit">Add Income</button>
+        </form>
+
+        <section class="income-list-section">
+          <h2>Your Income</h2>
+          <table class="income-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Source</th>
+                <th class="text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="income-table-body"></tbody>
+          </table>
+        </section>
+      </section>
+
+      <!-- Settings Section -->
+      <section id="settings" class="page-section" style="display:none;">
+        <h2>Settings</h2>
+
+        <div class="settings-section">
+          <h3>Data Management</h3>
+          <!-- inside the Settings > Data Management section -->
+          <button id="export-data" type="button">Export Data (Excel)</button>
+          <!-- <button id="export-report" type="button">Download Report (PDF)</button>
+          <button id="clear-data" class="danger" type="button">Clear All Data</button> -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+  <!-- SheetJS for Excel export -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- jsPDF + html2canvas + autoTable -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+
+
+</body>
+
+</html>
